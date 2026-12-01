@@ -1,0 +1,11 @@
+services:
+  floci:
+    image: floci/floci:latest      # pin a version (e.g. x.y.z) for teams
+    container_name: floci
+    ports:
+      - "4566:4566"
+    environment:
+      FLOCI_STORAGE_MODE: hybrid   # keeps data across restarts
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./init:/etc/localstack/init/ready.d   # optional seed scripts

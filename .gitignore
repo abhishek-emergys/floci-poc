@@ -1,0 +1,35 @@
+# Dependencies
+node_modules/
+
+# Secrets / local env (never commit real AWS keys)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Floci local data / persistence
+data/
+.floci/
+
+# Test & demo artifacts
+hello.txt
+item.json
+key.json
+payload.json
+handler.py
+function.zip
+out.json
+*.zip
+coverage/
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

@@ -1,0 +1,20 @@
+{
+  "name": "floci-poc",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [],
+  "type": "module",
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1182.0",
+    "@aws-sdk/client-s3": "^3.1182.0",
+    "@aws-sdk/client-sqs": "^3.1182.0",
+    "@aws-sdk/lib-dynamodb": "^3.1182.0"
+  },
+  "devDependencies": {
+    "@floci/testcontainers": "^0.4.0"
+  }
+}
