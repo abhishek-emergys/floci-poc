@@ -101,15 +101,15 @@ Expected: `"Account": "000000000000"`. **If you see a real account number, stop.
 ### 4. Run the checks
 
 ```powershell
-powershell -ExecutionPolicy Bypass -File .\smoke-test.ps1   # CLI smoke test
-node demo.js                                                # Node SDK demo
-npm test                                                    # automated tests (Testcontainers)
+npm run smoke   # CLI smoke test
+npm run demo    # Node SDK demo (refuses to run unless AWS_ENDPOINT_URL is localhost)
+npm test        # automated tests (Testcontainers)
 ```
 
 Expected:
 
 ```
-S3 OK / SQS OK / All good
+Floci OK (account 000000000000) / S3 OK / SQS OK / All good
 S3: hello from node | SQS: order-42 | DynamoDB: { id: '1', name: 'Abhishek' }
 # pass 1
 ```
@@ -118,7 +118,7 @@ S3: hello from node | SQS: order-42 | DynamoDB: { id: '1', name: 'Abhishek' }
 
 ```powershell
 docker compose stop     # stop, keep container
-docker compose down     # stop and remove container (data may be lost)
+docker compose down     # stop and remove container (local Floci data is LOST)
 ```
 
 ---
@@ -148,12 +148,13 @@ const sqs = new SQSClient(awsConfig);
 
 ```
 floci-poc/
-├─ compose.yaml       # Floci container definition
+├─ compose.yml        # Floci container definition
 ├─ aws-config.js      # Shared AWS SDK config (endpoint from env)
 ├─ demo.js            # S3 + SQS + DynamoDB example
 ├─ s3.test.js         # Automated test using Testcontainers
 ├─ smoke-test.ps1     # Quick CLI health check
 ├─ package.json
+├─ package-lock.json  # exact dependency versions (commit this!)
 ├─ README.md
 └─ .gitignore
 ```

@@ -1,9 +1,14 @@
 {
   "name": "floci-poc",
   "version": "1.0.0",
-  "description": "",
+  "description": "POC: local AWS development and testing with Floci",
   "main": "index.js",
+  "engines": {
+    "node": ">=18"
+  },
   "scripts": {
+    "demo": "node demo.js",
+    "smoke": "powershell -ExecutionPolicy Bypass -File ./smoke-test.ps1",
     "test": "node --test"
   },
   "keywords": [],
